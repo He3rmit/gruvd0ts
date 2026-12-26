@@ -1,0 +1,47 @@
+# --- GRUVD0TS DOTFILES IGNORE ---
+# Ignore system-specific state files that carry absolute paths
+
+# Wallpaper State
+core/wallpapers/.current_wallpaper
+
+# --- Secrets & Personal Overrides ---
+home/.secrets.sh
+home/.zshrc.local
+# --- Cache ---
+*.cache/
+.DS_Store
+
+# --- Host Specific Protection ---
+# Ignore all personal host profiles to prevent accidental leaks
+# Only the template folder should be committed to the public repo.
+hosts/*/
+!hosts/_template/
+
+# Git worktrees
+main/
+
+# Hardware Specific Modules (Handled by Installer/Vault)
+hyprland/modules/monitor.lua
+hyprland/modules/nvidia.lua
+hyprland/modules/touchpad.lua
+hyprland/modules/keyboard.lua
+
+# Python Cache
+__pycache__/
+*.py[cod]
+
+# --- Media Assets (Decoupled & Hosted on GitHub Releases) ---
+*.mp4
+*.webm
+*.tar.gz
+
+# for Code Testing
+.vscode/
+
+# --- For local ai workflow
+.ai/
+AGENTS.md
+
+# --- VM §F2 harness scratch (tests/vm-f2-provision.sh) ---
+.vm-f2/
+

@@ -1,0 +1,52 @@
+# ==============================================================================
+# GRUVD0TS — SATTY CONFIGURATION
+# Location: ~/.config/satty/config.toml
+# ==============================================================================
+
+[general]
+# Start floating (handled by Hyprland window rules)
+fullscreen = false
+early-exit = true
+
+# Primary starting tool: arrow, brush, rectangle, text
+initial-tool = "brush"
+
+# Clipboard integration
+copy-command = "wl-copy"
+
+# Annotation thickness & sizing
+annotation-size-factor = 2
+
+# Automatic saving path pattern
+output-filename = "~/Pictures/Screenshots/satty-%Y-%m-%d_%H:%M:%S.png"
+save-after-copy = false
+
+# UI / Canvas behavior
+default-hide-toolbars = false
+focus-toggles-toolbars = false
+primary-highlighter = "block"
+
+# Hotkey action triggers
+actions-on-enter = ["save-to-clipboard"]
+actions-on-escape = ["exit"]
+
+[style]
+fill = false
+round-caps = true
+corner-radius = 8
+
+[font]
+family = "JetBrainsMono Nerd Font"
+style = "Bold"
+
+[color-palette]
+# Gruvbox Dark Color Matrix (Hex RRGGBBAA)
+palette = [
+    "#fe8019ff", # Orange (Primary Accent)
+    "#b8bb26ff", # Green
+    "#fabd2fff", # Yellow
+    "#fb4934ff", # Red
+    "#d3869bff", # Purple
+    "#ebdbb2ff", # Foreground White
+    "#1d2021ff", # Background Dark
+]

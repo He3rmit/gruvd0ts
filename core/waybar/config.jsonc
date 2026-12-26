@@ -1,0 +1,246 @@
+// gruvd0ts — canonical Waybar (single top bar, Gruvbox Dark)
+// Reference: Waybar wiki — https://github.com/Alexays/Waybar/wiki
+// Hardware-dependent modules (battery, backlight) render nothing when absent.
+// Host-specific bars belong in hosts/<profile>/waybar/config.jsonc.
+{
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "spacing": 4,
+    "margin-left": 8,
+    "margin-right": 8,
+    "modules-left": ["hyprland/workspaces", "custom/keybinds", "group/media"],
+    "modules-center": ["clock"],
+    "modules-right": [
+        "group/audio",
+        "network",
+        "battery",
+        "group/extras",
+        "custom/power"
+    ],
+
+    // --- Workspaces ---
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "active-only": false,
+        "on-click": "activate",
+        "tooltip": false,
+        "show-special": true,
+        "special-visible-only": false,
+        "format": "{icon}",
+        "persistent-workspaces": { "*": 5 },
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "6": "6",
+            "7": "7",
+            "8": "8",
+            "9": "9",
+            "10": "0",
+            "special": "󱂬",
+            "urgent": "󰀦",
+            "default": "󰖯"
+        }
+    },
+
+    // --- Utility pill ---
+    "custom/keybinds": {
+        "format": "󰌌",
+        "tooltip": true,
+        "tooltip-format": "Keybinds Cheat Sheet (Super + Alt + /)",
+        "on-click": "~/.config/hypr/scripts/keybinds-hint.sh"
+    },
+
+    // --- Collapsible extras drawer (hover trigger) ---
+    "group/extras": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 200,
+            "children-class": "drawer-child",
+            "transition-left-to-right": false
+        },
+        "modules": [
+            "custom/extras",
+            "group/hardware",
+            "bluetooth",
+            "group/brightness",
+            "tray",
+            "hyprland/language"
+        ]
+    },
+    "custom/extras": {
+        "format": "󰒓",
+        "tooltip": true,
+        "tooltip-format": "System Extras (hover)"
+    },
+
+    // --- Hardware telemetry group ---
+    "group/hardware": {
+        "orientation": "inherit",
+        "modules": ["cpu", "memory"]
+    },
+    "cpu": {
+        "format": "CPU {usage}%",
+        "tooltip": false
+    },
+    "memory": {
+        "format": "RAM {used:0.1f}G",
+        "tooltip": false
+    },
+
+    // --- Media (auto-hides when nothing is playing) ---
+    // Builtin actions (leave on-click* unset: Waybar treats strings as shell commands):
+    // left = play/pause, middle = previous, right = next. Scroll is not supported.
+    // Hover the pill to swap the compact label for the longer title.
+    "group/media": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 200,
+            "children-class": "drawer-child",
+            "transition-left-to-right": false,
+            "hide-leader-when-expanded": true
+        },
+        "modules": ["mpris", "mpris#long"]
+    },
+    "mpris": {
+        "format": "󰎈  {artist} — {title}",
+        "format-paused": "󰏤  {artist} — {title}",
+        "format-stopped": "",
+        "max-length": 28,
+        "tooltip": false
+    },
+    "mpris#long": {
+        "format": "󰎈  {artist} — {title}",
+        "format-paused": "󰏤  {artist} — {title}",
+        "format-stopped": "",
+        "max-length": 60,
+        "tooltip": false
+    },
+
+    // --- Native comms & volume controls ---
+    "network": {
+        "format-wifi": "󰤨  {signalStrength}%",
+        "format-ethernet": "󰈀  ON",
+        "format-disconnected": "󰤭  OFF",
+        "format-disabled": "󰖪  OFF",
+        "tooltip": true,
+        "tooltip-format": "{ifname}  {ipaddr}/{cidr}",
+        "on-click": "kitty --class gruvd0ts-tui -e nmtui"
+    },
+    "bluetooth": {
+        "format": "󰂯  {status}",
+        "format-disabled": "󰂲  off",
+        "format-off": "󰂲  off",
+        "format-on": "󰂯  on",
+        "format-connected": "󰂯  {device_alias}",
+        "format-connected-battery": "󰂯  {device_alias} {device_battery_percentage}%",
+        "format-no-controller": "󰂲",
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "tooltip-format-connected-battery": "{device_alias} — {device_battery_percentage}%",
+        "on-click": "kitty --class gruvd0ts-tui -e bluetoothctl"
+    },
+    // Hover drawers: leader stays visible, slider reveals on hover.
+    "group/audio": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 200,
+            "children-class": "drawer-child",
+            "transition-left-to-right": false
+        },
+        "modules": ["wireplumber", "pulseaudio/slider"]
+    },
+    "wireplumber": {
+        "format": "󰕾  {volume}%",
+        "format-muted": "󰖁  Muted",
+        "scroll-step": 5,
+        "tooltip": false,
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+    "pulseaudio/slider": {
+        "min": 0,
+        "max": 100,
+        "orientation": "horizontal"
+    },
+    "group/brightness": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 200,
+            "children-class": "drawer-child",
+            "transition-left-to-right": false
+        },
+        "modules": ["backlight", "backlight/slider"]
+    },
+    "backlight": {
+        "format": "󰃟  {percent}%",
+        "tooltip": false,
+        "on-click": "brightnessctl set 50%"
+    },
+    "backlight/slider": {
+        "min": 5,
+        "max": 100,
+        "orientation": "horizontal"
+    },
+    "battery": {
+        "format": "󰁹  {capacity}%",
+        "format-charging": "󰂄  {capacity}%",
+        "states": {
+            "warning": 25,
+            "critical": 15
+        },
+        "events": {
+            "on-discharging-warning": "notify-send -a Waybar -u normal 'Battery' 'Low battery — 25% remaining'",
+            "on-discharging-critical": "notify-send -a Waybar -u critical 'Battery' 'Battery critical — plug in now'",
+            "on-charging-100": "notify-send -a Waybar -u low 'Battery' 'Fully charged'"
+        },
+        "tooltip": true,
+        "tooltip-format": "{timeTo} {capacity}%"
+    },
+
+    // --- Clock + calendar ---
+    "clock": {
+        "format": "󰥔  {:%H:%M}",
+        "tooltip": true,
+        "tooltip-format": "<tt><big><b>{:%B %Y}</b></big>\n\n{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "mode-mon-col": 4,
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "format": {
+                "months": "<b>{}</b>",
+                "days": "{}",
+                "weeks": "<span alpha='50%'>W{}</span>",
+                "weekdays": "<b>{}</b>",
+                "today": "<b><u>{}</u></b>"
+            }
+        },
+        "on-click-middle": "$HOME/.config/waybar/scripts/timezone-selector.sh",
+        "actions": {
+            "on-click-right": "mode",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    },
+
+    // --- Tray, language, power ---
+    "tray": {
+        "icon-size": 21,
+        "spacing": 5
+    },
+    "hyprland/language": {
+        "format": "󰌌  {short}",
+        "on-click": "hyprctl switchxkblayout current next",
+        "tooltip": true,
+        "tooltip-format": "Keyboard Layout: {long}"
+    },
+    "custom/power": {
+        "format": "󰐥",
+        "tooltip": true,
+        "tooltip-format": "Power / Session Menu (Super + Shift + P)",
+        "on-click": "~/.config/hypr/scripts/power-menu.sh"
+    }
+}

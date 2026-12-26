@@ -1,0 +1,225 @@
+/* gruvd0ts — canonical Waybar style (flat Gruvbox Dark)
+ * Reference: Waybar wiki — https://github.com/Alexays/Waybar/wiki/Styling
+ * Palette: #1d2021 bg, #282828 surface, #3c3836 border, #ebdbb2 text,
+ *          #a89984 muted, #d79921 yellow, #fe8019 orange, #fb4934 red.
+ */
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 13px;
+    color: #ebdbb2;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+window#waybar {
+    background: #1d2021;
+    color: #ebdbb2;
+    border-bottom: 2px solid #3c3836;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    padding: 0 8px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    margin: 3px 1px;
+    border-radius: 4px;
+    background: transparent;
+    color: #a89984;
+    border-bottom: 2px solid transparent;
+}
+
+#workspaces button:hover {
+    background: #3c3836;
+    color: #ebdbb2;
+}
+
+#workspaces button.active {
+    background: #3c3836;
+    color: #fabd2f;
+    border-bottom: 2px solid #d79921;
+}
+
+#workspaces button.urgent {
+    color: #fb4934;
+    border-bottom-color: #fb4934;
+}
+
+#language,
+#cpu,
+#memory,
+#network,
+#bluetooth,
+#mpris,
+#audio,
+#brightness,
+#extras,
+#battery,
+#clock,
+#tray,
+#custom-keybinds,
+#custom-power {
+    padding: 0 8px;
+    margin: 3px 2px;
+    border-radius: 4px;
+    background: #282828;
+    border: 1px solid #3c3836;
+}
+
+#mpris.stopped {
+    min-width: 0px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+}
+
+#custom-extras {
+    padding: 0 4px;
+    color: #a89984;
+    background: transparent;
+    border: none;
+}
+
+#extras:hover {
+    border-color: #d79921;
+    background: #3c3836;
+}
+
+#extras:hover #custom-extras,
+#extras.expanded #custom-extras {
+    color: #fabd2f;
+}
+
+#wireplumber,
+#backlight {
+    padding: 0 6px;
+    background: transparent;
+    border: none;
+}
+
+/* Hover drawer sliders (flat Gruvbox Dark trough + orange highlight) */
+#pulseaudio-slider,
+#backlight-slider {
+    padding: 0 6px;
+    background: transparent;
+    border: none;
+}
+
+#pulseaudio-slider trough,
+#backlight-slider trough {
+    min-width: 80px;
+    min-height: 8px;
+    border-radius: 4px;
+    background: #3c3836;
+}
+
+#pulseaudio-slider highlight,
+#backlight-slider highlight {
+    min-height: 8px;
+    border-radius: 4px;
+    background: #fe8019;
+}
+
+#pulseaudio-slider slider,
+#backlight-slider slider {
+    min-width: 0px;
+    min-height: 0px;
+    opacity: 0;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+}
+
+#cpu,
+#memory {
+    margin: 3px 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+#hardware {
+    border-radius: 4px;
+    background: #282828;
+    border: 1px solid #3c3836;
+    margin: 3px 2px;
+}
+
+#clock {
+    color: #ebdbb2;
+    font-weight: 600;
+}
+
+#network.disconnected,
+#network.disabled,
+#bluetooth.off,
+#bluetooth.disabled {
+    color: #928374;
+}
+
+#wireplumber.muted {
+    color: #928374;
+}
+
+#battery.warning:not(.charging) {
+    color: #fabd2f;
+    border-color: #d79921;
+}
+
+#battery.critical:not(.charging) {
+    color: #fb4934;
+    border-color: #fb4934;
+}
+
+#custom-power {
+    color: #fb4934;
+    font-weight: bold;
+}
+
+#custom-power:hover {
+    background: #3c3836;
+    border-color: #fb4934;
+}
+
+#custom-keybinds:hover {
+    border-color: #d79921;
+    background: #3c3836;
+}
+
+tooltip {
+    background: #282828;
+    border: 1px solid #d79921;
+    border-radius: 6px;
+}
+
+tooltip label {
+    color: #ebdbb2;
+    padding: 4px 8px;
+}
+
+menu {
+    background: #282828;
+    border: 1px solid #504945;
+    border-radius: 6px;
+    padding: 4px;
+}
+
+menuitem {
+    color: #ebdbb2;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+menuitem:hover {
+    background: #3c3836;
+    color: #fabd2f;
+}

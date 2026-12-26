@@ -1,0 +1,59 @@
+[General]
+# Flat Gruvbox Dark login theme for sddm-astronaut-theme.
+# Key names verified against the installed Themes/astronaut.conf.
+Background="/usr/share/sddm/themes/sddm-astronaut-theme/Movies/dusk.jpg"
+CropBackground="true"
+BackgroundHorizontalAlignment="center"
+BackgroundVerticalAlignment="center"
+DimBackground="0.0"
+DimBackgroundColor="#1d2021"
+
+Font="JetBrainsMono Nerd Font"
+RoundCorners="8"
+
+# Text palette
+HeaderTextColor="#ebdbb2"
+DateTextColor="#d5c4a1"
+TimeTextColor="#ebdbb2"
+
+# Surfaces
+BackgroundColor="#1d2021"
+FormBackgroundColor="#282828"
+LoginFieldBackgroundColor="#1d2021"
+PasswordFieldBackgroundColor="#1d2021"
+LoginFieldTextColor="#ebdbb2"
+PasswordFieldTextColor="#ebdbb2"
+
+# Icons & placeholders
+UserIconColor="#d5c4a1"
+PasswordIconColor="#d5c4a1"
+PlaceholderTextColor="#928374"
+WarningColor="#fb4934"
+
+# Accent buttons
+LoginButtonBackgroundColor="#fe8019"
+LoginButtonTextColor="#1d2021"
+SystemButtonsIconsColor="#d5c4a1"
+SessionButtonTextColor="#d5c4a1"
+VirtualKeyboardButtonTextColor="#d5c4a1"
+
+# Dropdowns & highlights
+DropdownBackgroundColor="#282828"
+DropdownTextColor="#ebdbb2"
+DropdownSelectedBackgroundColor="#3c3836"
+HighlightBackgroundColor="#3c3836"
+HighlightTextColor="#ebdbb2"
+HighlightBorderColor="#fe8019"
+
+# Hover accent
+HoverUserIconColor="#fe8019"
+HoverPasswordIconColor="#fe8019"
+HoverSystemButtonsIconsColor="#fe8019"
+HoverSessionButtonTextColor="#fe8019"
+HoverVirtualKeyboardButtonTextColor="#fe8019"
+
+# Flat form (no blur, visible form background)
+PartialBlur="false"
+FullBlur="false"
+HaveFormBackground="true"
+FormPosition="center"

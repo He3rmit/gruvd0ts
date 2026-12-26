@@ -1,0 +1,6 @@
+// Optional host-specific Waybar override.
+// When present at hosts/<profile>/waybar/config.jsonc, it replaces
+// core/waybar/config.jsonc entirely. Start from the core config:
+//   cp ~/.config/waybar/config.jsonc hosts/<profile>/waybar/config.jsonc
+// Optional host style override: hosts/<profile>/waybar/style.css
+// Reference: https://github.com/Alexays/Waybar/wiki

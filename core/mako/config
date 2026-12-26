@@ -1,0 +1,29 @@
+# gruvd0ts — Mako notification daemon (Gruvbox Dark, flat)
+# Upstream reference: mako(5) — https://wayland.emersion.fr/mako/
+# Minimal, hardware-agnostic defaults. Host overrides belong in hosts/<profile>/mako/config.
+
+font=JetBrainsMono Nerd Font 10
+background-color=#282828
+text-color=#ebdbb2
+border-color=#d79921
+border-size=2
+border-radius=8
+progress-color=over #3c3836
+padding=10
+margin=8
+width=380
+height=140
+max-icon-size=48
+icons=1
+icon-path=/usr/share/icons/Gruvbox-Plus-Dark:/usr/share/icons/Papirus:/usr/share/icons/hicolor:/usr/share/pixmaps
+anchor=top-right
+layer=overlay
+default-timeout=5000
+ignore-timeout=0
+max-visible=5
+sort=-time
+format=<b>%s</b>\n%b
+
+# Do Not Disturb mode (toggle with: makoctl mode -t dnd)
+[mode=dnd]
+invisible=1

@@ -1,0 +1,6 @@
+/**
+ * GRUVD0TS : GLOBAL CONFIG
+ * Specific modes use their own .rasi files via the -theme flag.
+ **/
+
+@import "~/.config/rofi/themes/launcher.rasi"
