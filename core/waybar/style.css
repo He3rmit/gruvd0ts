@@ -82,20 +82,24 @@ window#waybar.hidden {
     background: transparent;
 }
 
-#custom-extras {
+#custom-extras,
+#custom-tray-toggle {
     padding: 0 4px;
     color: #a89984;
     background: transparent;
     border: none;
 }
 
-#extras:hover {
+#extras:hover,
+#tray:hover {
     border-color: #d79921;
     background: #3c3836;
 }
 
 #extras:hover #custom-extras,
-#extras.expanded #custom-extras {
+#extras.expanded #custom-extras,
+#tray:hover #custom-tray-toggle,
+#tray.expanded #custom-tray-toggle {
     color: #fabd2f;
 }
 

@@ -15,6 +15,7 @@
         "group/audio",
         "network",
         "battery",
+        "group/tray",
         "group/extras",
         "custom/power"
     ],
@@ -68,7 +69,6 @@
             "group/hardware",
             "bluetooth",
             "group/brightness",
-            "tray",
             "hyprland/language"
         ]
     },
@@ -226,10 +226,27 @@
         }
     },
 
+    // --- Dedicated tray hover drawer ---
+    "group/tray": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 200,
+            "children-class": "drawer-child",
+            "transition-left-to-right": false
+        },
+        "modules": ["custom/tray-toggle", "tray"]
+    },
+    "custom/tray-toggle": {
+        "format": "󰀻",
+        "tooltip": true,
+        "tooltip-format": "System Tray (hover)"
+    },
+
     // --- Tray, language, power ---
     "tray": {
-        "icon-size": 21,
-        "spacing": 5
+        "icon-size": 14,
+        "spacing": 4,
+        "show-passive-items": false
     },
     "hyprland/language": {
         "format": "󰌌  {short}",
