@@ -53,7 +53,7 @@
         "format": "󰌌",
         "tooltip": true,
         "tooltip-format": "Keybinds Cheat Sheet (Super + Alt + /)",
-        "on-click": "~/.config/hypr/scripts/keybinds-hint.sh"
+        "on-click": "~/.config/hypr/scripts/keybinds.sh"
     },
 
     // --- Collapsible extras drawer (hover trigger) ---
@@ -204,7 +204,7 @@
     "clock": {
         "format": "󰥔  {:%H:%M}",
         "tooltip": true,
-        "tooltip-format": "<tt><big><b>{:%B %Y}</b></big>\n\n{calendar}</tt>",
+        "tooltip-format": "<tt><b>{:%B %Y}</b>\n\n{calendar}</tt>",
         "calendar": {
             "mode": "month",
             "mode-mon-col": 4,
@@ -213,12 +213,11 @@
             "format": {
                 "months": "<b>{}</b>",
                 "days": "{}",
-                "weeks": "<span alpha='50%'>W{}</span>",
+                "weeks": "<span color='#928374'>W{}</span>",
                 "weekdays": "<b>{}</b>",
                 "today": "<b><u>{}</u></b>"
             }
         },
-        "on-click-middle": "$HOME/.config/waybar/scripts/timezone-selector.sh",
         "actions": {
             "on-click-right": "mode",
             "on-scroll-up": "shift_up",
@@ -258,6 +257,6 @@
         "format": "󰐥",
         "tooltip": true,
         "tooltip-format": "Power / Session Menu (Super + Shift + P)",
-        "on-click": "~/.config/hypr/scripts/power-menu.sh"
+        "on-click": "~/.config/hypr/scripts/power.sh"
     }
 }

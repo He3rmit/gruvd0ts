@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# SCRIPT: power-menu.sh
+# SCRIPT: power.sh
 # PURPOSE: Minimal Rofi session/power menu (replaces wlogout).
 #          Uses core/rofi/themes/selector.rasi.
 # ==============================================================================

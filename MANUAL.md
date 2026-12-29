@@ -95,7 +95,7 @@ Notifications render through **Mako** (`core/mako/config`, Gruvbox Dark + DND mo
 
 ### 🧩 Canonical Waybar
 - One bar: `core/waybar/config.jsonc` with a flat Gruvbox Dark `core/waybar/style.css`.
-- Native modules: workspaces + keybinds pill + `mpris` media pill on the left (`mpris` auto-hides when stopped; hover expands the compact pill to the full title; left-click play/pause, middle-click previous, right-click next), time-only clock with calendar tooltip in the center; right side has `group/audio` (`wireplumber` + hover `pulseaudio/slider`), network (`nmtui`), `battery` (auto-hides on desktops), `group/tray` hover drawer (`󰀻` for tray icons), `group/extras` hover drawer (`󰒓` wrapping CPU/RAM, Bluetooth (`bluetoothctl`, battery % for connected devices), nested `group/brightness` with hover `backlight/slider`, keyboard language), and a power pill (`power-menu.sh`).
+- Native modules: workspaces + keybinds pill + `mpris` media pill on the left (`mpris` auto-hides when stopped; hover expands the compact pill to the full title; left-click play/pause, middle-click previous, right-click next), time-only clock with calendar tooltip in the center; right side has `group/audio` (`wireplumber` + hover `pulseaudio/slider`), network (`nmtui`), `battery` (auto-hides on desktops), `group/tray` hover drawer (`󰀻` for tray icons), `group/extras` hover drawer (`󰒓` wrapping CPU/RAM, Bluetooth (`bluetoothctl`, battery % for connected devices), nested `group/brightness` with hover `backlight/slider`, keyboard language), and a power pill (`power.sh`).
 - **Host overrides:** place `config.jsonc` and/or `style.css` in `hosts/<profile>/waybar/`; the installer links them over the core files.
 
 ### 🧩 Wallpaper & Pywal

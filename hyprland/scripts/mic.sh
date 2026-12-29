@@ -22,7 +22,7 @@ if [[ -z "$WPCTL" ]]; then
   exit 1
 fi
 
-# 1b. STATUS: read-only query for action-menu / status commands (no notify/LED).
+# 1b. STATUS: read-only query for actions / status commands (no notify/LED).
 if [ "$ACTION" = "status" ]; then
   OUT=$($WPCTL get-volume @DEFAULT_AUDIO_SOURCE@ 2>/dev/null)
   if [ -z "$OUT" ]; then

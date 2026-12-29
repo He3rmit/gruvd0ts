@@ -26,14 +26,14 @@ if [[ "$check_out" != "true" && "$check_out" != "false" ]]; then
 fi
 echo "  󰄬 gamemode.sh CLI contract verified."
 
-# 2. Test lib-bind-engine AST parser
-echo "  [2/5] Testing lib-bind-engine AST parser on keybinds.lua..."
-parsed_count=$(bash -c "source '$REPO_ROOT/hyprland/scripts/lib-bind-engine.sh' && parse_bind_file '$REPO_ROOT/hyprland/modules/keybinds.lua' && print_bind_list | wc -l")
+# 2. Test binds AST parser
+echo "  [2/5] Testing binds AST parser on keybinds.lua..."
+parsed_count=$(bash -c "source '$REPO_ROOT/hyprland/scripts/binds.sh' && parse_bind_file '$REPO_ROOT/hyprland/modules/keybinds.lua' && print_bind_list | wc -l")
 if [ "$parsed_count" -lt 15 ]; then
-    echo "󰅙 lib-bind-engine only parsed $parsed_count bindings from keybinds.lua (expected >= 15)"
+    echo "󰅙 binds only parsed $parsed_count bindings from keybinds.lua (expected >= 15)"
     exit 1
 fi
-echo "  󰄬 lib-bind-engine successfully parsed $parsed_count bindings."
+echo "  󰄬 binds successfully parsed $parsed_count bindings."
 
 # 3. Test mic.sh safe error contract
 echo "  [3/5] Testing mic.sh usage safety..."
@@ -47,10 +47,10 @@ if [ $mic_code -eq 0 ] || [[ "$mic_err" != *"Usage"* && "$mic_err" != *"wpctl no
 fi
 echo "  󰄬 mic.sh safe fallback verified."
 
-# 4. Test wallpaper-selector.sh --power-sync contract
-echo "  [4/5] Testing wallpaper-selector.sh power synchronization..."
-"$REPO_ROOT/hyprland/scripts/wallpaper-selector.sh" --power-sync
-echo "  󰄬 wallpaper-selector.sh power synchronization contract verified."
+# 4. Test wallpaper.sh --power-sync contract
+echo "  [4/5] Testing wallpaper.sh power synchronization..."
+"$REPO_ROOT/hyprland/scripts/wallpaper.sh" --power-sync
+echo "  󰄬 wallpaper.sh power synchronization contract verified."
 
 echo "  [5/5] Testing UI regression coverage..."
 python3 "$REPO_ROOT/tests/test-ui-regressions.py"

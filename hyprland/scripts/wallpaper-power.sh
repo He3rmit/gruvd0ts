@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ──────────────────────────────────────────────────────────────────────────────
-# wallpaper-power-watcher.sh — Event-driven live wallpaper power optimizer
+# wallpaper-power.sh — Event-driven live wallpaper power optimizer
 # ──────────────────────────────────────────────────────────────────────────────
 # Listens to kernel power_supply uevents via udevadm (zero polling overhead)
 # and pauses/resumes mpvpaper live wallpapers seamlessly via IPC.
@@ -14,11 +14,11 @@ fi
 # Settle delay on boot
 sleep 3
 
-SELECTOR_SCRIPT="$HOME/.config/hypr/scripts/wallpaper-selector.sh"
+SELECTOR_SCRIPT="$HOME/.config/hypr/scripts/wallpaper.sh"
 if [[ ! -x "$SELECTOR_SCRIPT" ]]; then
     # Fallback to script in same directory if running in repo context
     DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
-    SELECTOR_SCRIPT="$DIR/wallpaper-selector.sh"
+    SELECTOR_SCRIPT="$DIR/wallpaper.sh"
 fi
 
 # Initial synchronization on startup

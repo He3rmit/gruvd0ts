@@ -13,10 +13,10 @@ pcall(require, "touchpad")
 -- 1. Input: Hardware Quirks
 
 -- Media & Audio Controls (standard keyboard keys)
-hl.bind(mainMod .. " + ALT + M", hl.dsp.exec_cmd("~/.config/hypr/scripts/mirror-hotplug.sh")) -- Display Projection Menu (Mirror / Extend)
+hl.bind(mainMod .. " + ALT + M", hl.dsp.exec_cmd("~/.config/hypr/scripts/display.sh")) -- Display Projection Menu (Mirror / Extend)
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("~/.config/hypr/scripts/brightness.sh up"), { locked = true, repeating = true }) -- Screen Brightness Up
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("~/.config/hypr/scripts/brightness.sh down"), { locked = true, repeating = true }) -- Screen Brightness Down
-hl.bind("XF86PowerOff", hl.dsp.exec_cmd("~/.config/hypr/scripts/power-menu.sh")) -- Power / Session Menu (Rofi)
+hl.bind("XF86PowerOff", hl.dsp.exec_cmd("~/.config/hypr/scripts/power.sh")) -- Power / Session Menu (Rofi)
 
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("~/.config/hypr/scripts/volume.sh up"), { locked = true, repeating = true }) -- Volume Up
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("~/.config/hypr/scripts/volume.sh down"), { locked = true, repeating = true }) -- Volume Down
@@ -26,7 +26,7 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true }) -
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true }) -- Media Play / Pause
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true }) -- Media Play / Pause
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true }) -- Media Previous
-hl.bind("code:202", hl.dsp.exec_cmd("~/.config/hypr/scripts/touchpad-toggle.sh"), { locked = true, ignore_mods = true }) -- Toggle Touchpad
+hl.bind("code:202", hl.dsp.exec_cmd("~/.config/hypr/scripts/touchpad.sh"), { locked = true, ignore_mods = true }) -- Toggle Touchpad
 
 hl.config({
     input = {

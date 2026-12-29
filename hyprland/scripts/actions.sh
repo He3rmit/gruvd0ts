@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# SCRIPT: action-menu.sh
+# SCRIPT: actions.sh
 # PURPOSE: Single on-demand Rofi action menu (selector.rasi), replacing the
 #          legacy control-center buttons.
 #          Covers: Gamemode, Display Projection, Recorder, Presentation Mode,
@@ -16,7 +16,7 @@ THEME="$HOME/.config/rofi/themes/selector.rasi"
 ROFI_ARGS=()
 [[ -f "$THEME" ]] && ROFI_ARGS=(-theme "$THEME")
 
-# Session-local manual Presentation Mode state (read by media-idle-inhibit.sh).
+# Session-local manual Presentation Mode state (read by idle-inhibit.sh).
 PRESENTATION_STATE_FILE="${PRESENTATION_STATE_FILE:-${XDG_RUNTIME_DIR:-/tmp}/hypr-presentation-mode.${UID:-0}.state}"
 SUNSET_STATE_FILE="/tmp/hypr-sunset.active"
 
@@ -251,8 +251,8 @@ show_menu() {
 
     case "$choice" in
         *Gamemode*)           (~/.config/hypr/scripts/gamemode.sh --toggle >/dev/null 2>&1 &) ;;
-        *"Display Projection"*) ~/.config/hypr/scripts/mirror-hotplug.sh ;;
-        *"Record Screen"*)    ~/.config/hypr/scripts/recorder.sh ;;
+        *"Display Projection"*) ~/.config/hypr/scripts/display.sh ;;
+        *"Record Screen"*)    ~/.config/hypr/scripts/record.sh ;;
         *"Presentation Mode"*) presentation_toggle ;;
         *"Mute Microphone"*)  (~/.config/hypr/scripts/mic.sh toggle >/dev/null 2>&1 &) ;;
         *"Mute Volume"*)      (~/.config/hypr/scripts/volume.sh toggle >/dev/null 2>&1 &) ;;

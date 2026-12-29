@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# MEDIA IDLE-INHIBIT WATCHER — MOCK/STATE TESTS
-# Deterministic tests for hyprland/scripts/media-idle-inhibit.sh using fake
+# IDLE-INHIBIT WATCHER — MOCK/STATE TESTS
+# Deterministic tests for hyprland/scripts/idle-inhibit.sh using fake
 # playerctl and systemd-inhibit binaries. No live Hyprland session; never
 # touches ~/.config. State transitions are driven via bounded iterations
 # (MEDIA_IDLE_MAX_ITERATIONS) and an optional per-call status sequence.
@@ -10,7 +10,7 @@
 set -u
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SCRIPT="$REPO_ROOT/hyprland/scripts/media-idle-inhibit.sh"
+SCRIPT="$REPO_ROOT/hyprland/scripts/idle-inhibit.sh"
 
 fail() { echo "󰅙 $*" >&2; exit 1; }
 
@@ -110,7 +110,7 @@ holder_count() { wc -l < "$INHIBIT_LOG" | tr -d ' '; }
 last_holder_pid() { tail -n1 "$INHIBIT_LOG" 2>/dev/null; }
 is_alive() { [ -n "$1" ] && kill -0 "$1" 2>/dev/null; }
 
-echo "▶ Running media idle-inhibit watcher tests..."
+echo "▶ Running idle-inhibit watcher tests..."
 
 # 1. No players -> no acquisition
 set_players; reset_run
@@ -285,8 +285,8 @@ is_alive "$P1" && fail "manual-only holder not released"
 kill "$WATCHER_PID" 2>/dev/null || true; wait "$WATCHER_PID" 2>/dev/null || true
 echo "  󰄬 manual-only acquire/release"
 
-# 20. action-menu presentation-mode toggle/status (manual only)
-PC="$REPO_ROOT/hyprland/scripts/action-menu.sh"
+# 20. actions presentation-mode toggle/status (manual only)
+PC="$REPO_ROOT/hyprland/scripts/actions.sh"
 reset_run; manual_off
 status() { PRESENTATION_STATE_FILE="$MANUAL_STATE" bash "$PC" presentation-mode-status; }
 [ "$(status)" = "false" ] || fail "default status not false"
@@ -300,4 +300,4 @@ manual_off
 [ "$(status)" = "false" ] || fail "session reset not off"
 echo "  󰄬 Action menu manual status/toggle correct"
 
-echo "  󱁖 All media idle-inhibit tests passed."
+echo "  󱁖 All idle-inhibit tests passed."

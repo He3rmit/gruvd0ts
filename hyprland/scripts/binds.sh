@@ -1,6 +1,6 @@
 #!/bin/bash
 # ==============================================================================
-# LIBRARY: lib-bind-engine.sh (DYNAMIC LUA BRIEFING ENGINE)
+# LIBRARY: binds.sh (DYNAMIC LUA BRIEFING ENGINE)
 # PURPOSE: Parses Lua keybind configuration files to preserve Rofi HUD groupings,
 #          translates AST dispatchers to clean pseudocode, and dynamically maps
 #          hardware keycodes via active XKB layout.
@@ -226,9 +226,9 @@ clean_pseudocode() {
             fileManager)      echo "Launch File Manager (Thunar)"; return ;;
             menu)             echo "App Launcher (Rofi)"; return ;;
             "hyprctl kill")   echo "Kill Window (Interactive Click)"; return ;;
-            *"power-menu.sh"*) echo "Power / Session Menu (Rofi)"; return ;;
-            *"action-menu.sh notifications"*) echo "Notification Menu (Rofi)"; return ;;
-            *"action-menu.sh"*) echo "On-Demand Actions (Rofi)"; return ;;
+            *"power.sh"*) echo "Power / Session Menu (Rofi)"; return ;;
+            *"actions.sh notifications"*) echo "Notification Menu (Rofi)"; return ;;
+            *"actions.sh"*) echo "On-Demand Actions (Rofi)"; return ;;
             *"nmtui"*)              echo "Network Manager (nmtui)"; return ;;
             *"bluetoothctl"*)       echo "Bluetooth Manager (bluetoothctl)"; return ;;
             "mcontrolcenter") echo "MSI Center Control Panel"; return ;;
@@ -238,8 +238,8 @@ clean_pseudocode() {
             *"volume.sh down"*)       echo "Volume Down"; return ;;
             *"volume.sh toggle"*)     echo "Mute Audio Output"; return ;;
             *"mic.sh toggle"*)        echo "Mute Microphone"; return ;;
-            *"touchpad-toggle.sh"*)   echo "Toggle Touchpad"; return ;;
-            *"mirror-hotplug.sh"*)    echo "Display Projection Menu (Mirror / Extend)"; return ;;
+            *"touchpad.sh"*)   echo "Toggle Touchpad"; return ;;
+            *"display.sh"*)    echo "Display Projection Menu (Mirror / Extend)"; return ;;
             *"playerctl next"*)       echo "Media Next"; return ;;
             *"playerctl play-pause"*) echo "Media Play / Pause"; return ;;
             *"playerctl previous"*)   echo "Media Previous"; return ;;

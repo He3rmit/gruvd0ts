@@ -34,4 +34,4 @@ powerprofilesctl set "$next"
 notify-send -u low -i "$icon" -h string:x-canonical-private-synchronous:sys-power "Power Profile" "$msg" 2>/dev/null &
 
 # Sync live wallpaper power state (pause on battery, resume on AC)
-~/.config/hypr/scripts/wallpaper-selector.sh --power-sync 2>/dev/null &
+~/.config/hypr/scripts/wallpaper.sh --power-sync 2>/dev/null &

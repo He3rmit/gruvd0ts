@@ -1,14 +1,14 @@
 #!/bin/bash
 # ==============================================================================
-# SCRIPT: keybinds-hint.sh [THIN CLIENT]
+# SCRIPT: keybinds.sh [THIN CLIENT]
 # PURPOSE: A refined, searchable Keybinds Cheat Sheet for all HUD keybinds.
-#          Parses bindings from lib-bind-engine.sh and handles display.
+#          Parses bindings from binds.sh and handles display.
 #          Read-only navigation guide (no action execution).
 # ==============================================================================
 
 # Source the bind engine
 # Use absolute paths for reliability within Hyprland env
-LIB_PATH="$HOME/.config/hypr/scripts/lib-bind-engine.sh"
+LIB_PATH="$HOME/.config/hypr/scripts/binds.sh"
 
 if [[ -f "$LIB_PATH" ]]; then
     source "$LIB_PATH"

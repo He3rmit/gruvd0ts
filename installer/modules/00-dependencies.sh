@@ -35,9 +35,8 @@ CORE_PACKAGES=(
     "thunar"                  # File manager (Rofi action menu / direct use)
     "ffmpegthumbnailer"       # Rofi video thumbnails
     "libnotify"
-    "imagemagick"             # Required by cliphist-rofi for image previews
-    "imv"                     # Required by cliphist-rofi for floating image previews
-    "wtype"                   # Required by cliphist-rofi for active-window paste
+    "imagemagick"             # Required by clipboard for image previews
+    "imv"                     # Required by clipboard for floating image previews
 
     # --- HYPRLAND DAEMONS & SYSTEM UTILS ---
     "hypridle"
@@ -97,7 +96,7 @@ STANDALONE_PACKAGES=(
 # These are covered by Rofi hubs / action menu, or are preference-level; skipped by default.
 OPTIONAL_PACKAGES=(
     # Media & hardware opt-ins (scripts guard with command -v)
-    "wf-recorder"             # Screen recording (recorder.sh)
+    "wf-recorder"             # Screen recording (record.sh)
     "hyprpicker"              # Color picker
     "hyprsunset"              # Night Light / blue-light filter
     "mpv"                     # Video wallpaper playback (pulls ffmpeg)

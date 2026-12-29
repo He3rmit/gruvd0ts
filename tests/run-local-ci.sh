@@ -73,8 +73,8 @@ fi
 # --- 8. SCRIPT FUNCTIONAL SMOKE TESTS ---
 "$ROOT_DIR/tests/test-scripts-smoke.sh"
 
-# --- 8b. MEDIA IDLE-INHIBIT WATCHER TESTS ---
-"$ROOT_DIR/tests/test-media-idle-inhibit.sh"
+# --- 8b. IDLE-INHIBIT WATCHER TESTS ---
+"$ROOT_DIR/tests/test-idle-inhibit.sh"
 
 # --- 8c. MIC TOGGLE TESTS ---
 "$ROOT_DIR/tests/test-mic-toggle.sh"
@@ -88,8 +88,8 @@ fi
 # --- 8f. INSTALLER FIRST-RUN TESTS (TASK-016) ---
 "$ROOT_DIR/tests/test-installer-firstrun.sh"
 
-# --- 8g. MIRROR-HOTPLUG DISPATCH TESTS ---
-"$ROOT_DIR/tests/test-mirror-hotplug.sh"
+# --- 8g. DISPLAY DISPATCH TESTS ---
+"$ROOT_DIR/tests/test-display.sh"
 
 # --- 8h. GAMEMODE VISUAL RESTORE TESTS ---
 "$ROOT_DIR/tests/test-gamemode.sh"

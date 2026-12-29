@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# MIRROR-HOTPLUG REGRESSION TESTS
-# Verifies mirror-hotplug.sh dispatches the correct hl.monitor(...) expressions
+# DISPLAY DISPATCH REGRESSION TESTS
+# Verifies display.sh dispatches the correct hl.monitor(...) expressions
 # for each projection mode, using a stubbed hyprctl with simulated monitors.
 # Hardware-free: does not touch the real session (notify-send/pkill stubbed,
 # FAKE_HOME isolates the wallpaper reload; /tmp cycle-state is saved/restored).
@@ -9,10 +9,10 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SCRIPT="$REPO_ROOT/hyprland/scripts/mirror-hotplug.sh"
+SCRIPT="$REPO_ROOT/hyprland/scripts/display.sh"
 
 if ! command -v jq >/dev/null 2>&1; then
-    echo "󰀦 jq not installed. Skipping mirror-hotplug tests."
+    echo "󰀦 jq not installed. Skipping display tests."
     exit 0
 fi
 
@@ -58,7 +58,7 @@ run_mode() {
 
 assert_has() { grep -qF "$1" "$LOG" || fail "expected command not dispatched: $1"; }
 
-echo "▶ Testing mirror-hotplug dispatch logic..."
+echo "▶ Testing display dispatch logic..."
 
 # --- Two displays: eDP-1 (laptop) + DP-1 (external) ---
 cat > "$MON_JSON" <<'JSON'
@@ -113,4 +113,4 @@ assert_has 'hl.monitor({ output = "DP-1", mode = "preferred", position = "auto",
 assert_has 'hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto-right", scale = 1, mirror = "", disabled = false })'
 echo "  󰄬 dual-desktop uses the first display as primary and the second as external."
 
-echo "  󱁖 All mirror-hotplug tests passed."
+echo "  󱁖 All display tests passed."

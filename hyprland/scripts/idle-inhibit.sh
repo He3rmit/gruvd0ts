@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# SCRIPT: media-idle-inhibit.sh
+# SCRIPT: idle-inhibit.sh
 # PURPOSE: Presentation mode. While any MPRIS player reports "Playing", hold a
 #          logind idle inhibitor so hypridle does not dim / lock / suspend.
 #
@@ -25,8 +25,8 @@ RENEW_INTERVAL="${MEDIA_IDLE_RENEW_INTERVAL:-15}"
 # 0 = run forever. >0 = reconcile N times then exit (deterministic test seam).
 MAX_ITERATIONS="${MEDIA_IDLE_MAX_ITERATIONS:-0}"
 # Per-user kernel lock; kept out of the repo and ~/.config.
-LOCK_FILE="${MEDIA_IDLE_LOCK_FILE:-${XDG_RUNTIME_DIR:-/tmp}/hypr-media-idle-inhibit.${UID:-0}.lock}"
-# Manual Presentation Mode state, set by the action-menu toggle. The
+LOCK_FILE="${MEDIA_IDLE_LOCK_FILE:-${XDG_RUNTIME_DIR:-/tmp}/hypr-idle-inhibit.${UID:-0}.lock}"
+# Manual Presentation Mode state, set by the actions toggle. The
 # watcher remains the sole inhibitor owner; it only reads this flag.
 PRESENTATION_STATE_FILE="${PRESENTATION_STATE_FILE:-${XDG_RUNTIME_DIR:-/tmp}/hypr-presentation-mode.${UID:-0}.state}"
 

@@ -227,7 +227,7 @@ while IFS= read -r wall; do
 done <<< "$all_walls"
 
 # Show in rofi
-selected_name=$(echo -en "$rofi_input" | rofi -dmenu -i -p "󰸉" -theme "$HOME/.config/rofi/themes/wallpaper-grid.rasi" -show-icons)
+selected_name=$(echo -en "$rofi_input" | rofi -dmenu -i -p "󰸉" -theme "$HOME/.config/rofi/themes/wallpaper.rasi" -show-icons)
 
 if [[ -n "$selected_name" ]]; then
     # Find full path mapping back to the name

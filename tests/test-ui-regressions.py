@@ -11,9 +11,9 @@ import tempfile
 import unittest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-CLIPHIST_SCRIPT = REPO_ROOT / "hyprland/scripts/cliphist-rofi.sh"
-ACTION_MENU = REPO_ROOT / "hyprland/scripts/action-menu.sh"
-POWER_MENU = REPO_ROOT / "hyprland/scripts/power-menu.sh"
+CLIPBOARD_SCRIPT = REPO_ROOT / "hyprland/scripts/clipboard.sh"
+ACTION_MENU = REPO_ROOT / "hyprland/scripts/actions.sh"
+POWER_MENU = REPO_ROOT / "hyprland/scripts/power.sh"
 VOLUME_SCRIPT = REPO_ROOT / "hyprland/scripts/volume.sh"
 BRIGHTNESS_SCRIPT = REPO_ROOT / "hyprland/scripts/brightness.sh"
 MIC_SCRIPT = REPO_ROOT / "hyprland/scripts/mic.sh"
@@ -84,7 +84,7 @@ exit 0
             }
         )
         result = subprocess.run(
-            ["bash", str(CLIPHIST_SCRIPT)],
+            ["bash", str(CLIPBOARD_SCRIPT)],
             capture_output=True,
             check=False,
             env=env,
@@ -118,10 +118,10 @@ exit 0
 
     def test_alt_s_adds_then_removes_selected_pin(self):
         pins_file = self.home / ".local/share/cliphist-pins"
-        self._run_clipboard("20\tsecond text", exit_code=15)
+        self._run_clipboard("20\tsecond text", exit_code=14)
         self.assertEqual(pins_file.read_text(encoding="utf-8"), "20\n")
 
-        self._run_clipboard("20\tsecond text", exit_code=15)
+        self._run_clipboard("20\tsecond text", exit_code=14)
         self.assertEqual(pins_file.read_text(encoding="utf-8"), "")
 
     def test_delete_and_wipe_update_pins(self):
@@ -177,7 +177,7 @@ class ConfigAndWallpaperTests(unittest.TestCase):
             '"max-length": 28',
             '"max-length": 60',
             "{:%H:%M}",
-            "~/.config/hypr/scripts/power-menu.sh",
+            "~/.config/hypr/scripts/power.sh",
             "kitty --class gruvd0ts-tui -e nmtui",
         ):
             with self.subTest(needle=needle):
@@ -254,8 +254,8 @@ class ConfigAndWallpaperTests(unittest.TestCase):
         self.assertIn("selector.rasi", action)
         for token in (
             "gamemode.sh --toggle",
-            "mirror-hotplug.sh",
-            "recorder.sh",
+            "display.sh",
+            "record.sh",
             "presentation-mode",
             "presentation-mode-status",
             "hotspot-status",
@@ -280,9 +280,9 @@ class ConfigAndWallpaperTests(unittest.TestCase):
         stub.chmod(0o755)
 
     @unittest.skipUnless(shutil.which("shellcheck"), "shellcheck is not installed")
-    def test_cliphist_script_passes_shellcheck(self):
+    def test_clipboard_script_passes_shellcheck(self):
         result = subprocess.run(
-            ["shellcheck", str(CLIPHIST_SCRIPT)],
+            ["shellcheck", str(CLIPBOARD_SCRIPT)],
             capture_output=True,
             check=False,
             text=True,

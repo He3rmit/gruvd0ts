@@ -72,7 +72,7 @@ disable_monitor() {
 # --- 3. ENVIRONMENT HEALING (Wallpaper & Waybar) ---
 refresh_environment() {
     # Re-initialize wallpaper across all active displays
-    local wp_script="$HOME/.config/hypr/scripts/wallpaper-selector.sh"
+    local wp_script="$HOME/.config/hypr/scripts/wallpaper.sh"
     if [[ -x "$wp_script" ]]; then
         "$wp_script" --init >/dev/null 2>&1 &
     fi

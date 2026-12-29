@@ -10,32 +10,32 @@
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal)) -- Launch Terminal (Kitty)
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager)) -- Launch File Manager (Thunar)
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu)) -- App Launcher (Rofi)
-hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd("~/.config/hypr/scripts/rofi-window.py")) -- Window Switcher (All Workspaces)
+hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd("~/.config/hypr/scripts/windows.py")) -- Window Switcher (All Workspaces)
 hl.bind("ALT + TAB", function() local prev = hl.get_last_window(); if prev then hl.dispatch(hl.dsp.focus({ window = prev })) end end) -- Focus Previous Window
 hl.bind(mainMod .. " + ALT + SPACE", hl.dsp.exec_cmd("hyprctl switchxkblayout current next")) -- Cycle Keyboard Layout
 
 -- ──────────────────────────────────────────────────────────────────────────────
 --  CLUSTER 2: UI SWITCHERS & THEMING (Super + Alt + Key)
 -- ──────────────────────────────────────────────────────────────────────────────
-hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/wallpaper-selector.sh")) -- Wallpaper Selector
-hl.bind(mainMod .. " + ALT + slash", hl.dsp.exec_cmd("~/.config/hypr/scripts/keybinds-hint.sh")) -- Keybinds Cheat Sheet
+hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/wallpaper.sh")) -- Wallpaper Selector
+hl.bind(mainMod .. " + ALT + slash", hl.dsp.exec_cmd("~/.config/hypr/scripts/keybinds.sh")) -- Keybinds Cheat Sheet
 
 -- ──────────────────────────────────────────────────────────────────────────────
 --  CLUSTER 3: SYSTEM HUBS (Super + Shift + Key)
 -- ──────────────────────────────────────────────────────────────────────────────
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("kitty --class gruvd0ts-tui -e nmtui")) -- Network Manager (nmtui)
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("kitty --class gruvd0ts-tui -e bluetoothctl")) -- Bluetooth (bluetoothctl)
-hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("~/.config/hypr/scripts/action-menu.sh")) -- On-Demand Actions (Rofi)
-hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("~/.config/hypr/scripts/cliphist-rofi.sh")) -- Clipboard History Manager
+hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("~/.config/hypr/scripts/actions.sh")) -- On-Demand Actions (Rofi)
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("~/.config/hypr/scripts/clipboard.sh")) -- Clipboard History Manager
 hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd("~/.config/hypr/scripts/gamemode.sh")) -- Toggle Game Mode (Performance Boost)
 
 -- ──────────────────────────────────────────────────────────────────────────────
 --  CLUSTER 4: CAPTURE & MEDIA TOOLS (Print & Screen Recording)
 -- ──────────────────────────────────────────────────────────────────────────────
 hl.bind("Print", hl.dsp.exec_cmd("grim - | wl-copy")) -- Full Screen Screenshot to Clipboard
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot-swappy.sh")) -- Region Screenshot & Annotate (Satty)
-hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("~/.config/hypr/scripts/recorder.sh")) -- Screen Recorder (Select Region)
-hl.bind(mainMod .. " + ALT + R", hl.dsp.exec_cmd("~/.config/hypr/scripts/recorder.sh --fullscreen")) -- Screen Recorder (Fullscreen)
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh")) -- Region Screenshot & Annotate (Satty)
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("~/.config/hypr/scripts/record.sh")) -- Screen Recorder (Select Region)
+hl.bind(mainMod .. " + ALT + R", hl.dsp.exec_cmd("~/.config/hypr/scripts/record.sh --fullscreen")) -- Screen Recorder (Fullscreen)
 
 -- ──────────────────────────────────────────────────────────────────────────────
 --  CLUSTER 5: WINDOW STATE (Bottom Left: C-V-F-P-J)
@@ -50,9 +50,9 @@ hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- Toggle Split / Join 
 --  CLUSTER 6: SYSTEM CONTROLS (Lock & Notification & Power)
 -- ──────────────────────────────────────────────────────────────────────────────
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock")) -- Lock Screen (Hyprlock)
-hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("~/.config/hypr/scripts/power-menu.sh")) -- Power / Session Menu (Rofi)
-hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("~/.config/hypr/scripts/action-menu.sh notifications")) -- Notification Menu (Mako / Rofi)
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("~/.config/waybar/scripts/power_cycle.sh")) -- Cycle Power Profile (Performance / Balanced / Saver)
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("~/.config/hypr/scripts/power.sh")) -- Power / Session Menu (Rofi)
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("~/.config/hypr/scripts/actions.sh notifications")) -- Notification Menu (Mako / Rofi)
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("~/.config/waybar/scripts/power-profile.sh")) -- Cycle Power Profile (Performance / Balanced / Saver)
 -- hl.bind(mainMod .. " + SHIFT + C", hl.dsp.reload_config()) -- Reload Hyprland Configuration (Native v0.57+)
 
 -- ──────────────────────────────────────────────────────────────────────────────

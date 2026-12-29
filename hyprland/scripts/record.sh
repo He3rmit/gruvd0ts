@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # ==============================================================================
-# SCRIPT: recorder.sh
+# SCRIPT: record.sh
 # PURPOSE: Wayland Screen & Region Recorder with Interactive Audio/Target Menu
 #          Supports: Desktop Audio, Microphone, Mixed (Desktop+Mic), Silent.
 # ==============================================================================
