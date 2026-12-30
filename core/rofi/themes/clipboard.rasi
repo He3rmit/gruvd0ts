@@ -22,16 +22,16 @@
 
 window {
     location: center;
-    width: 920px;
+    width: 50%;
     border-radius: 15px;
     border: 2px;
     border-color: var(border-accent, @accent-color);
     background-color: @bg-base;
-    padding: 20px;
+    padding: 14px;
 }
 
 mainbox {
-    spacing: 15px;
+    spacing: 10px;
     children: [ "inputbar", "listview", "message" ];
 }
 
@@ -39,7 +39,7 @@ inputbar {
     orientation: horizontal;
     background-color: @bg-alt;
     border-radius: 12px;
-    padding: 12px 16px;
+    padding: 8px 12px;
     spacing: 12px;
     children: [ "prompt", "entry" ];
 }
@@ -56,17 +56,17 @@ entry {
 }
 
 listview {
-    lines: 6;
+    lines: 4;
     columns: 1;
-    spacing: 8px;
+    spacing: 4px;
     scrollbar: false;
     fixed-height: true;
 }
 
 element {
     orientation: horizontal;
-    spacing: 14px;
-    padding: 8px 14px;
+    spacing: 10px;
+    padding: 5px 10px;
     border-radius: 10px;
     background-color: @bg-alt;
     cursor: pointer;
@@ -87,7 +87,7 @@ element selected.normal {
 }
 
 element-icon {
-    size: 80px;
+    size: 56px;
     cursor: inherit;
     background-color: transparent;
 }
@@ -103,7 +103,7 @@ element-text {
 message {
     background-color: @bg-alt;
     border-radius: 8px;
-    padding: 8px 14px;
+    padding: 6px 10px;
 }
 
 textbox {

@@ -8,7 +8,7 @@ Features:
   - Enter: Instantly focus and switch to the selected window's workspace.
   - Alt+Delete: Remotely close the selected window without switching to it (switcher stays open).
   - Alt+Shift+Delete: Close ALL listed windows and exit.
-  - Alt+M: Pull the selected window to the current active workspace (switcher stays open).
+  - Alt+W: Pull the selected window to the current active/special workspace (switcher stays open).
   - Footnote (revisit): a force-kill-on-selected variant (hl.dsp.window.kill) was prototyped
     and removed because a Shift+letter rofi chord is typed into the entry instead of binding;
     if revisited, use a non-ambiguous chord (e.g. Alt+k) or the proper uppercase/keysym.
@@ -88,6 +88,19 @@ def active_workspace_id():
         return json.loads(raw).get("id")
     except Exception:
         return None
+
+
+def focused_special_workspace():
+    """Return the focused monitor's active special workspace name, or None."""
+    try:
+        raw = subprocess.check_output(["hyprctl", "monitors", "-j"], stderr=subprocess.DEVNULL)
+        for monitor in json.loads(raw):
+            if monitor.get("focused"):
+                special = monitor.get("specialWorkspace") or {}
+                return special.get("name") or None
+    except Exception:
+        pass
+    return None
 
 
 def fetch_clients():
@@ -182,9 +195,10 @@ def main():
         rofi_input, display_map = build_menu(valid_clients, icon_map)
 
         ws_id = active_workspace_id()
-        mesg = "Enter: Focus  |  Alt+Delete: Close  |  Alt+Shift+Delete: Close All  |  Alt+M: Pull here"
-        if ws_id is not None:
-            mesg += f" (ws {ws_id})"
+        pull_ws = focused_special_workspace() or ws_id
+        mesg = "Enter: Focus  |  Alt+Delete: Close  |  Alt+Shift+Delete: Close All  |  Alt+W: Pull here"
+        if pull_ws is not None:
+            mesg += f" (ws {pull_ws})"
         mesg += "  |  Esc: Cancel"
 
         rofi_cmd = [
@@ -194,7 +208,7 @@ def main():
             "-p", "󰍹 Windows",
             "-show-icons",
             "-kb-custom-1", "Alt+Delete",
-            "-kb-custom-2", "Alt+m",
+            "-kb-custom-2", "Alt+w",
             "-kb-custom-3", "Alt+Shift+Delete",
             "-mesg", mesg,
         ]
@@ -228,12 +242,12 @@ def main():
                 notify("window-close", "Window Terminated", f"Closed {target.get('title', 'window')}")
             continue
 
-        # Alt+M → pull selected window to the current active workspace, then refresh
+        # Alt+W → pull selected window to the focused special/active workspace, then refresh
         if proc.returncode == 11:
             target = resolve_target(proc.stdout, valid_clients, display_map)
-            if target and ws_id is not None:
-                pull_window(target["address"], ws_id)
-                notify("go-next", "Window Pulled", f"Moved {target.get('title', 'window')} to workspace {ws_id}")
+            if target and pull_ws is not None:
+                pull_window(target["address"], pull_ws)
+                notify("go-next", "Window Pulled", f"Moved {target.get('title', 'window')} to workspace {pull_ws}")
             continue
 
         # Alt+Shift+Delete → close every listed window and exit

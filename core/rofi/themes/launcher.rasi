@@ -33,7 +33,7 @@ configuration {
 
 window {
     location: center;
-    width: 950px;
+    width: 50%;
     border-radius: 15px;
     border: 2px;
     border-color: var(border-accent, @accent-color);

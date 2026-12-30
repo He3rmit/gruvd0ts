@@ -22,7 +22,7 @@
 
 window {
     location: center;
-    width: 880px;
+    width: 48%;
     border-radius: 15px;
     border: 2px;
     border-color: var(border-accent, @accent-color);

@@ -55,7 +55,7 @@ BEGIN {c_max=10; k_max=16; count=0} {
         printf "%-*s %-*s 󰁔  %s\n", (c_max + 2), "[" c[i] "]", k_max, k[i], d[i]
     }
 }' | rofi -dmenu -i -p "Keybinds" \
-    -theme-str 'window {width: 1000px; height: 600px;}
+    -theme-str 'window { width: 60%; height: 65%; }
                 listview {columns: 1; lines: 15; spacing: 2px; scrollbar: true;}
                 element {padding: 4px 10px;}
                 element-text {font: "JetBrainsMono Nerd Font 11";}'

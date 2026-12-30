@@ -246,7 +246,7 @@ show_menu() {
     items+=("󰌾  Lock")
 
     choice=$(printf '%s\n' "${items[@]}" | rofi_pick "󰒓 Actions" \
-        -theme-str 'window { width: 860px; } listview { columns: 3; lines: 4; }')
+        -theme-str 'window { width: 55%; } listview { columns: 3; lines: 4; }')
     [[ -z "$choice" ]] && exit 0
 
     case "$choice" in

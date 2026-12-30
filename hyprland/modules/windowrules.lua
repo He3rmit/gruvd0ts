@@ -41,11 +41,11 @@ hl.workspace_rule({
 -- hl.window_rule({ match = { class = "^(Spotify)$" }, workspace = "special:hobby" })
 
 -- --- MEDIA & CLIPBOARD PREVIEW FLOATING RULES ---
-hl.window_rule({ match = { class = "^(imv)$" }, float = true, center = true, size = "1000 650", no_anim = true })
-hl.window_rule({ match = { class = "^(gruvd0ts-tui)$" }, float = true, center = true, size = "900 600", no_anim = true })
+hl.window_rule({ match = { class = "^(imv)$" }, float = true, center = true, size = "55% 60%", no_anim = true })
+hl.window_rule({ match = { class = "^(gruvd0ts-tui)$" }, float = true, center = true, size = "50% 55%", no_anim = true })
 hl.window_rule({ match = { class = "^(swappy)$" }, float = true, center = true, no_anim = true })
 hl.window_rule({ match = { class = "^(com.gabm.satty)$" }, float = true, center = true, no_anim = true, pin = true })
-hl.window_rule({ match = { title = "^(Clip-Preview)$" }, float = true, center = true, size = "960 540", no_anim = true })
+hl.window_rule({ match = { title = "^(Clip-Preview)$" }, float = true, center = true, size = "50% 50%", no_anim = true })
 
 -- --- CALENDAR & PIP RULES ---
 hl.window_rule({ match = { class = "^(gsimplecal)$" }, float = true, no_anim = true, pin = true })

@@ -18,7 +18,7 @@ selection=$(printf '%s\n' \
     "󰜉  Reboot" \
     "󰐥  Shutdown" \
     | rofi -dmenu -i -p "󰐥 Power" "${ROFI_ARGS[@]}" \
-        -theme-str 'window { width: 900px; } listview { columns: 5; lines: 1; }')
+        -theme-str 'window { width: 55%; } listview { columns: 5; lines: 1; }')
 
 [[ -z "$selection" ]] && exit 0
 

@@ -34,7 +34,7 @@ configuration {
 window {
     location: north;
     y-offset: 60px;
-    width: 700px;
+    width: 40%;
     border-radius: 12px;
     border: 2px;
     border-color: var(border-accent, @accent-color);

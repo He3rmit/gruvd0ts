@@ -18,7 +18,7 @@ window {
     border-color: var(border-accent, @active-background);
     border-radius: 12px;
     padding: 20px;
-    width: 1200px;
+    width: 65%;
     location: center;
 }
 
