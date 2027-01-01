@@ -156,6 +156,7 @@
     "wireplumber": {
         "format": "󰕾  {volume}%",
         "format-muted": "󰖁  Muted",
+        "scroll-step": 1,
         "tooltip": false,
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
     },
